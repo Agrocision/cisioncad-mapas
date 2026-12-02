@@ -1,7 +1,7 @@
 {
   "max_bytes": 786432000,
   "target_bytes": 681574400,
-  "total_bytes": 2645846,
+  "total_bytes": 4960716,
   "entries": [
     {
       "slug": "projeto_sistematiza-o-faz-faulim",
@@ -26,6 +26,14 @@
       "ortho_path": "mapas/restituicao-fazenda-tradicao---comparativo-a522b591_orto.webp",
       "size_bytes": 1970423,
       "updated_at": 1796234781.063
+    },
+    {
+      "slug": "projeto_restituicao-faz-tradicao-comparativo-69313a94",
+      "title": "PROJETO_RESTITUICAO FAZ TRADICAO COMPARATIVO",
+      "html_path": "mapas/projeto_restituicao-faz-tradicao-comparativo-69313a94.html",
+      "ortho_path": "mapas/projeto_restituicao-faz-tradicao-comparativo-69313a94_orto.webp",
+      "size_bytes": 2314870,
+      "updated_at": 1796234998.947
     }
   ]
 }
