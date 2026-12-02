@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>_smoke_atomic_test — Mapa Interativo CisionCAD</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+  html,body,#map{height:100%;margin:0;padding:0;background:#111518;font-family:-apple-system,Segoe UI,Roboto,sans-serif;}
+  .top-badge{position:fixed;top:10px;left:54px;z-index:1000;background:rgba(18,22,26,.86);color:#f1f5f9;
+    padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600;
+    backdrop-filter:blur(6px);box-shadow:0 3px 10px rgba(0,0,0,.35);max-width:65vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .gps-btn{position:fixed;bottom:22px;right:14px;z-index:1000;background:rgba(18,22,26,.85);color:#e5e7eb;
+    border:1px solid rgba(255,255,255,.18);padding:8px 13px;border-radius:18px;font-weight:600;font-size:12px;
+    cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 3px 10px rgba(0,0,0,.38);display:flex;align-items:center;gap:6px;}
+  .gps-btn:hover{background:rgba(28,34,40,.95);}
+  .gps-btn.active{background:rgba(15,42,34,.92);color:#a7f3d0;border-color:rgba(16,185,129,.55);}
+  .layers-panel{position:fixed;top:10px;right:10px;z-index:1000;background:rgba(18,22,26,.88);color:#e5e7eb;
+    border:1px solid rgba(255,255,255,.14);border-radius:8px;max-width:240px;font-size:12px;
+    backdrop-filter:blur(6px);box-shadow:0 3px 12px rgba(0,0,0,.4);}
+  .layers-hdr{padding:8px 10px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);}
+  .layers-body{padding:6px 10px;max-height:46vh;overflow-y:auto;}
+  .layer-row{display:flex;align-items:center;gap:7px;margin:5px 0;cursor:pointer;}
+  .swatch{width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.45);flex-shrink:0;}
+</style>
+</head>
+<body>
+<div class="top-badge">_smoke_atomic_test</div>
+<div class="layers-panel">
+  <div class="layers-hdr" onclick="togglePanel()"><span>Camadas (1)</span><span id="chev">▾</span></div>
+  <div class="layers-body" id="layersBody"></div>
+</div>
+<button class="gps-btn" id="gpsBtn" onclick="toggleGPS()">◎ Posição atual</button>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const FC = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"layer": "TALHOES", "color": "#10B981", "area_ha": 0.0, "length_m": 0.0}, "geometry": {"type": "Point", "coordinates": [-49.43, -23.08]}}]};
+const LAYERS = [{"name": "TALHOES", "color": "#10B981", "count": 1}];
+const ORTHO = null;
+const map = L.map('map', {zoomControl: true, preferCanvas: true});
+
+const baseSatGoogle = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {maxZoom: 21, attribution: 'Satélite'});
+baseSatGoogle.addTo(map);
+
+const layerGroups = {};
+LAYERS.forEach(l => { layerGroups[l.name] = L.layerGroup().addTo(map); });
+
+let orthoLayer = null;
+if (ORTHO && ORTHO.url && ORTHO.bounds) {
+  orthoLayer = L.imageOverlay(ORTHO.url, ORTHO.bounds, {opacity: 1.0, interactive: false}).addTo(map);
+}
+
+FC.features.forEach(ft => {
+  const p = ft.properties;
+  const grp = layerGroups[p.layer];
+  if (!grp) return;
+  const info = [];
+  info.push('<b>Layer:</b> ' + p.layer);
+  if (p.area_ha > 0) info.push('<b>Área:</b> ' + p.area_ha.toFixed(2) + ' ha');
+  if (p.length_m > 0) info.push('<b>Extensão:</b> ' + p.length_m.toFixed(1) + ' m');
+  const layer = L.geoJSON(ft, {
+    style: () => ({color: p.color, weight: ft.geometry.type === 'Polygon' ? 2.4 : 2.0, fillColor: p.color, fillOpacity: 0.16}),
+    pointToLayer: (f, latlng) => L.circleMarker(latlng, {radius: 4, color: p.color, fillColor: p.color, fillOpacity: 0.9})
+  });
+  layer.bindPopup(info.join('<br/>'));
+  layer.addTo(grp);
+});
+
+map.fitBounds([[-23.0900000, -49.4400000], [-23.0700000, -49.4200000]], {padding: [28, 28]});
+
+const body = document.getElementById('layersBody');
+if (orthoLayer) {
+  const row = document.createElement('label');
+  row.className = 'layer-row';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox'; cb.checked = true;
+  cb.onchange = () => cb.checked ? map.addLayer(orthoLayer) : map.removeLayer(orthoLayer);
+  const sw = document.createElement('span');
+  sw.className = 'swatch'; sw.style.background = 'linear-gradient(135deg,#64748b,#cbd5e1)';
+  const txt = document.createElement('span');
+  txt.textContent = 'Ortomosaico';
+  row.append(cb, sw, txt);
+  body.appendChild(row);
+}
+
+LAYERS.forEach(l => {
+  const row = document.createElement('label');
+  row.className = 'layer-row';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox'; cb.checked = true;
+  cb.onchange = () => cb.checked ? map.addLayer(layerGroups[l.name]) : map.removeLayer(layerGroups[l.name]);
+  const sw = document.createElement('span');
+  sw.className = 'swatch'; sw.style.background = l.color;
+  const txt = document.createElement('span');
+  txt.textContent = l.name + ' (' + l.count + ')';
+  row.append(cb, sw, txt);
+  body.appendChild(row);
+});
+
+function togglePanel() {
+  const el = document.getElementById('layersBody');
+  const hidden = el.style.display === 'none';
+  el.style.display = hidden ? 'block' : 'none';
+  document.getElementById('chev').textContent = hidden ? '▾' : '▸';
+}
+
+let watchId = null, gpsMarker = null, gpsAcc = null;
+function toggleGPS() {
+  const btn = document.getElementById('gpsBtn');
+  if (!navigator.geolocation) { alert('Localização não suportada neste navegador.'); return; }
+  if (watchId !== null) {
+    navigator.geolocation.clearWatch(watchId);
+    watchId = null; btn.className = 'gps-btn'; btn.textContent = '◎ Posição atual';
+    return;
+  }
+  btn.className = 'gps-btn active'; btn.textContent = '◎ Posição ativa';
+  watchId = navigator.geolocation.watchPosition(pos => {
+    const ll = [pos.coords.latitude, pos.coords.longitude];
+    if (!gpsMarker) {
+      gpsMarker = L.circleMarker(ll, {radius: 7, color: '#ffffff', weight: 2, fillColor: '#2563eb', fillOpacity: 1}).addTo(map);
+      gpsAcc = L.circle(ll, {radius: pos.coords.accuracy, color: '#3b82f6', weight: 1, fillOpacity: 0.15}).addTo(map);
+      map.setView(ll, Math.max(map.getZoom(), 16));
+    } else {
+      gpsMarker.setLatLng(ll); gpsAcc.setLatLng(ll); gpsAcc.setRadius(pos.coords.accuracy);
+    }
+  }, err => alert('Erro ao obter localização: ' + err.message), {enableHighAccuracy: true, maximumAge: 3000});
+}
+</script>
+</body>
+</html>
