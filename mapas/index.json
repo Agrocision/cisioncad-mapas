@@ -1,15 +1,15 @@
 {
   "max_bytes": 786432000,
   "target_bytes": 681574400,
-  "total_bytes": 189800,
+  "total_bytes": 4425283,
   "entries": [
     {
       "slug": "projeto_sistematiza-o-faz-faulim",
       "title": "PROJETO_SISTEMATIZAÇÃO FAZ FAULIM",
       "html_path": "mapas/projeto_sistematiza-o-faz-faulim.html",
       "ortho_path": "mapas/projeto_sistematiza-o-faz-faulim_orto.webp",
-      "size_bytes": 189800,
-      "updated_at": 1796232654.613
+      "size_bytes": 4425283,
+      "updated_at": 1796232947.627
     }
   ]
 }
