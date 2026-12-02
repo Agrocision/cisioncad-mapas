@@ -1,7 +1,7 @@
 {
   "max_bytes": 786432000,
   "target_bytes": 681574400,
-  "total_bytes": 8237885,
+  "total_bytes": 8459714,
   "entries": [
     {
       "slug": "projeto_sistematiza-o-faz-faulim",
@@ -48,8 +48,8 @@
       "title": "FAZENDA ESPERANÇA",
       "html_path": "mapas/fazenda-esperanca-88dab6b8.html",
       "ortho_path": "mapas/fazenda-esperanca-88dab6b8_orto.webp",
-      "size_bytes": 1115234,
-      "updated_at": 1796235612.06
+      "size_bytes": 1337063,
+      "updated_at": 1796235726.351
     }
   ]
 }
