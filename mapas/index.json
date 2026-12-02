@@ -1,7 +1,7 @@
 {
   "max_bytes": 786432000,
   "target_bytes": 681574400,
-  "total_bytes": 196417,
+  "total_bytes": 189800,
   "entries": [
     {
       "slug": "projeto_sistematiza-o-faz-faulim",
@@ -10,14 +10,6 @@
       "ortho_path": "mapas/projeto_sistematiza-o-faz-faulim_orto.webp",
       "size_bytes": 189800,
       "updated_at": 1796233077.154
-    },
-    {
-      "slug": "_smoke_atomic_test",
-      "title": "_smoke_atomic_test",
-      "html_path": "mapas/_smoke_atomic_test.html",
-      "ortho_path": "",
-      "size_bytes": 6617,
-      "updated_at": 1796233817.641
     }
   ]
 }
