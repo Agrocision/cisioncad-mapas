@@ -1,7 +1,7 @@
 {
   "max_bytes": 786432000,
   "target_bytes": 681574400,
-  "total_bytes": 8951791,
+  "total_bytes": 11458343,
   "entries": [
     {
       "slug": "projeto_sistematiza-o-faz-faulim",
@@ -58,6 +58,14 @@
       "ortho_path": "mapas/sistematizacao-faulim-de837a12_orto.webp",
       "size_bytes": 492077,
       "updated_at": 1796236642.091
+    },
+    {
+      "slug": "sistematizacao-faulim-2-c761f700",
+      "title": "SISTEMATIZAÇÃO FAULIM 2",
+      "html_path": "mapas/sistematizacao-faulim-2-c761f700.html",
+      "ortho_path": "mapas/sistematizacao-faulim-2-c761f700_orto.webp",
+      "size_bytes": 2506552,
+      "updated_at": 1796236728.831
     }
   ]
 }
