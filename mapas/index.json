@@ -1,7 +1,7 @@
 {
   "max_bytes": 786432000,
   "target_bytes": 681574400,
-  "total_bytes": 675423,
+  "total_bytes": 2645846,
   "entries": [
     {
       "slug": "projeto_sistematiza-o-faz-faulim",
@@ -18,6 +18,14 @@
       "ortho_path": "mapas/projeto_sistematizacao-faz-faulim-ab0712a9_orto.webp",
       "size_bytes": 485623,
       "updated_at": 1796233994.98
+    },
+    {
+      "slug": "restituicao-fazenda-tradicao---comparativo-a522b591",
+      "title": "Restituição Fazenda Tradição - Comparativo",
+      "html_path": "mapas/restituicao-fazenda-tradicao---comparativo-a522b591.html",
+      "ortho_path": "mapas/restituicao-fazenda-tradicao---comparativo-a522b591_orto.webp",
+      "size_bytes": 1970423,
+      "updated_at": 1796234781.063
     }
   ]
 }
