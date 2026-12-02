@@ -1,0 +1,15 @@
+{
+  "max_bytes": 786432000,
+  "target_bytes": 681574400,
+  "total_bytes": 6611,
+  "entries": [
+    {
+      "slug": "_smoke_cisioncad",
+      "title": "_smoke_cisioncad",
+      "html_path": "mapas/_smoke_cisioncad.html",
+      "ortho_path": "",
+      "size_bytes": 6611,
+      "updated_at": 1796232373.919
+    }
+  ]
+}
