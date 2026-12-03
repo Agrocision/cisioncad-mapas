@@ -1,7 +1,7 @@
 {
   "max_bytes": 786432000,
   "target_bytes": 681574400,
-  "total_bytes": 19868424,
+  "total_bytes": 23523019,
   "entries": [
     {
       "slug": "projeto_sistematiza-o-faz-faulim",
@@ -94,6 +94,18 @@
       ],
       "size_bytes": 4203030,
       "updated_at": 1796316396.157
+    },
+    {
+      "slug": "sistematizacao-fazenda-galia-7604f5cf",
+      "title": "SISTEMATIZAÇÃO FAZENDA GALIA",
+      "html_path": "mapas/sistematizacao-fazenda-galia-7604f5cf.html",
+      "ortho_path": "mapas/sistematizacao-fazenda-galia-7604f5cf_orto.webp",
+      "ortho_paths": [
+        "mapas/sistematizacao-fazenda-galia-7604f5cf_orto.webp",
+        "mapas/sistematizacao-fazenda-galia-7604f5cf_orto_2.webp"
+      ],
+      "size_bytes": 3654595,
+      "updated_at": 1796329759.229
     }
   ]
 }
