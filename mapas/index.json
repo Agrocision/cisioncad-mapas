@@ -1,7 +1,7 @@
 {
   "max_bytes": 786432000,
   "target_bytes": 681574400,
-  "total_bytes": 23524182,
+  "total_bytes": 27761285,
   "entries": [
     {
       "slug": "projeto_sistematiza-o-faz-faulim",
@@ -106,6 +106,17 @@
       ],
       "size_bytes": 3655758,
       "updated_at": 1796415017.794
+    },
+    {
+      "slug": "projeto_restituicao-de-linhas-patrick-ayusso-agu-e6299ded",
+      "title": "PROJETO_RESTITUICAO DE LINHAS PATRICK AYUSSO AGUA BOA",
+      "html_path": "mapas/projeto_restituicao-de-linhas-patrick-ayusso-agu-e6299ded.html",
+      "ortho_path": "mapas/projeto_restituicao-de-linhas-patrick-ayusso-agu-e6299ded_orto.webp",
+      "ortho_paths": [
+        "mapas/projeto_restituicao-de-linhas-patrick-ayusso-agu-e6299ded_orto.webp"
+      ],
+      "size_bytes": 4237103,
+      "updated_at": 1797000237.019
     }
   ]
 }
