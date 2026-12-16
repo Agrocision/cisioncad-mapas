@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>PROJETO_SISTEMATIZAÇÃO FAZENDO BOA SORTE — Mapa Interativo CisionCAD</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+  html,body,#map{height:100%;margin:0;padding:0;background:#111518;font-family:-apple-system,Segoe UI,Roboto,sans-serif;}
+  .top-badge{position:fixed;top:10px;left:54px;z-index:1000;background:rgba(18,22,26,.86);color:#f1f5f9;
+    padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600;
+    backdrop-filter:blur(6px);box-shadow:0 3px 10px rgba(0,0,0,.35);max-width:65vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .map-actions{position:fixed;bottom:22px;right:14px;z-index:1000;display:flex;align-items:center;gap:8px;}
+  .map-btn{background:rgba(18,22,26,.85);color:#e5e7eb;border:1px solid rgba(255,255,255,.18);
+    padding:8px 13px;border-radius:18px;font-weight:600;font-size:12px;cursor:pointer;
+    backdrop-filter:blur(6px);box-shadow:0 3px 10px rgba(0,0,0,.38);display:flex;align-items:center;gap:6px;}
+  .map-btn:hover{background:rgba(28,34,40,.95);}
+  .gps-btn.active{background:rgba(15,42,34,.92);color:#a7f3d0;border-color:rgba(16,185,129,.55);}
+  .layers-panel{position:fixed;top:10px;right:10px;z-index:1000;background:rgba(18,22,26,.88);color:#e5e7eb;
+    border:1px solid rgba(255,255,255,.14);border-radius:8px;max-width:240px;font-size:12px;
+    backdrop-filter:blur(6px);box-shadow:0 3px 12px rgba(0,0,0,.4);}
+  .layers-hdr{padding:8px 10px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);}
+  .layers-body{padding:6px 10px;max-height:46vh;overflow-y:auto;}
+  .layer-row{display:flex;align-items:center;gap:7px;margin:5px 0;cursor:pointer;}
+  .swatch{width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.45);flex-shrink:0;}
+</style>
+</head>
+<body>
+<div class="top-badge">PROJETO_SISTEMATIZAÇÃO FAZENDO BOA SORTE</div>
+<div class="layers-panel">
+  <div class="layers-hdr" onclick="togglePanel()"><span>Camadas (1)</span><span id="chev">▾</span></div>
+  <div class="layers-body" id="layersBody"></div>
+</div>
+<div class="map-actions">
+  <button class="map-btn" id="homeBtn" onclick="focusProject()" title="Voltar para o local do projeto">⌖ Ver projeto</button>
+  <button class="map-btn gps-btn" id="gpsBtn" onclick="toggleGPS()">◎ Posição atual</button>
+</div>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const FC = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"layer": "TALHÕES", "color": "#FFFF00", "area_ha": 40.15, "length_m": 2280.76}, "geometry": {"type": "Polygon", "coordinates": [[[-48.1444555, -20.6287375], [-48.144507, -20.6287871], [-48.1445501, -20.628827], [-48.144594, -20.6288662], [-48.1446385, -20.6289046], [-48.1446838, -20.6289423], [-48.1447297, -20.6289792], [-48.1447763, -20.6290154], [-48.1448236, -20.6290509], [-48.1448715, -20.6290855], [-48.1449201, -20.6291193], [-48.1449693, -20.6291524], [-48.1450191, -20.6291846], [-48.1450695, -20.629216], [-48.1451204, -20.6292466], [-48.145172, -20.6292763], [-48.145224, -20.6293052], [-48.1452766, -20.6293332], [-48.1453297, -20.6293603], [-48.1453833, -20.6293866], [-48.1454374, -20.629412], [-48.1454919, -20.6294365], [-48.1455469, -20.6294601], [-48.1456023, -20.6294828], [-48.1456581, -20.6295046], [-48.1457144, -20.6295254], [-48.145771, -20.6295453], [-48.1458279, -20.6295643], [-48.1458852, -20.6295824], [-48.1459428, -20.6295995], [-48.1460008, -20.6296157], [-48.146059, -20.6296309], [-48.1461175, -20.6296451], [-48.1461763, -20.6296584], [-48.1462353, -20.6296707], [-48.1462945, -20.6296821], [-48.1463539, -20.6296924], [-48.1464135, -20.6297018], [-48.1464732, -20.6297103], [-48.1465331, -20.6297177], [-48.1465932, -20.6297241], [-48.1466533, -20.6297296], [-48.1467136, -20.6297341], [-48.1467739, -20.6297375], [-48.1468343, -20.62974], [-48.1468947, -20.6297415], [-48.1469551, -20.629742], [-48.1470155, -20.6297415], [-48.1470759, -20.62974], [-48.1471363, -20.6297376], [-48.1471966, -20.6297341], [-48.1472568, -20.6297296], [-48.147317, -20.6297242], [-48.147377, -20.6297178], [-48.1474369, -20.6297103], [-48.1474967, -20.6297019], [-48.1475563, -20.6296926], [-48.1476157, -20.6296822], [-48.1476749, -20.6296709], [-48.1477339, -20.6296586], [-48.1477927, -20.6296453], [-48.1478512, -20.629631], [-48.1479094, -20.6296158], [-48.1479674, -20.6295997], [-48.148025, -20.6295826], [-48.1480823, -20.6295646], [-48.1481393, -20.6295456], [-48.1481959, -20.6295257], [-48.1482521, -20.6295048], [-48.1483079, -20.629483], [-48.1483633, -20.6294604], [-48.1484183, -20.6294368], [-48.1484729, -20.6294123], [-48.1485269, -20.6293869], [-48.1485805, -20.6293607], [-48.1486336, -20.6293335], [-48.1486862, -20.6293055], [-48.1487383, -20.6292766], [-48.1487898, -20.6292469], [-48.1488408, -20.6292164], [-48.1488912, -20.629185], [-48.148941, -20.6291528], [-48.1489902, -20.6291197], [-48.1490388, -20.6290859], [-48.1490867, -20.6290513], [-48.149147, -20.6290057], [-48.1491388, -20.6289499], [-48.1491391, -20.6289154], [-48.1491412, -20.6288989], [-48.1491453, -20.6288798], [-48.1491514, -20.628863], [-48.1491598, -20.6288446], [-48.1491698, -20.6288257], [-48.149183, -20.6288039], [-48.1493474, -20.6285666], [-48.1493822, -20.6285195], [-48.1494154, -20.6284779], [-48.1494416, -20.6284474], [-48.1495025, -20.6283797], [-48.1495362, -20.6283394], [-48.1495672, -20.628298], [-48.1495924, -20.6282588], [-48.1496035, -20.6282388], [-48.1496136, -20.6282185], [-48.1496225, -20.628198], [-48.149629, -20.6281809], [-48.1496384, -20.6281511], [-48.1496579, -20.6280791], [-48.1496705, -20.6280364], [-48.1496846, -20.6279938], [-48.149699, -20.627955], [-48.1497117, -20.6279252], [-48.1497249, -20.6278984], [-48.1497391, -20.6278737], [-48.1497552, -20.6278496], [-48.1497773, -20.6278223], [-48.1498007, -20.6277989], [-48.1498267, -20.6277779], [-48.1498408, -20.6277684], [-48.1498554, -20.6277597], [-48.1498705, -20.6277518], [-48.1498859, -20.6277449], [-48.1499017, -20.6277388], [-48.1499193, -20.6277331], [-48.149953, -20.6277251], [-48.1499885, -20.6277203], [-48.1500191, -20.6277188], [-48.1500518, -20.6277196], [-48.1500843, -20.6277226], [-48.1501184, -20.6277281], [-48.1501513, -20.6277358], [-48.1501875, -20.627651], [-48.1502087, -20.6275977], [-48.1502289, -20.6275441], [-48.1502481, -20.6274901], [-48.1502662, -20.6274359], [-48.1502834, -20.6273814], [-48.1502996, -20.6273265], [-48.1503147, -20.6272715], [-48.1503288, -20.6272162], [-48.1503419, -20.6271606], [-48.1503539, -20.6271049], [-48.150365, -20.6270489], [-48.1503749, -20.6269928], [-48.1503839, -20.6269366], [-48.1503918, -20.6268802], [-48.1503986, -20.6268237], [-48.1504044, -20.626767], [-48.1504091, -20.6267103], [-48.1504128, -20.6266535], [-48.1504155, -20.6265967], [-48.1504171, -20.6265398], [-48.1504176, -20.626483], [-48.1504171, -20.6264261], [-48.1504155, -20.6263692], [-48.1504129, -20.6263124], [-48.1504092, -20.6262556], [-48.1504044, -20.6261989], [-48.1503987, -20.6261423], [-48.1503918, -20.6260857], [-48.1503839, -20.6260293], [-48.150375, -20.6259731], [-48.150365, -20.625917], [-48.150354, -20.625861], [-48.150342, -20.6258053], [-48.1503289, -20.6257498], [-48.1503148, -20.6256944], [-48.1502997, -20.6256394], [-48.1502836, -20.6255846], [-48.1502664, -20.62553], [-48.1502482, -20.6254758], [-48.1502291, -20.6254218], [-48.1502089, -20.6253682], [-48.1501877, -20.6253149], [-48.1501656, -20.625262], [-48.1501425, -20.6252094], [-48.1501184, -20.6251572], [-48.1500933, -20.6251055], [-48.1500673, -20.6250541], [-48.1500404, -20.6250032], [-48.1500125, -20.6249528], [-48.1499836, -20.6249028], [-48.1499539, -20.6248532], [-48.1499232, -20.6248042], [-48.1498917, -20.6247557], [-48.1498592, -20.6247077], [-48.1498259, -20.6246603], [-48.1497916, -20.6246134], [-48.1497566, -20.6245671], [-48.1497206, -20.6245214], [-48.1496838, -20.6244762], [-48.1496462, -20.6244317], [-48.1496078, -20.6243878], [-48.1495686, -20.6243446], [-48.1495285, -20.624302], [-48.1494877, -20.62426], [-48.1494461, -20.6242187], [-48.1494038, -20.6241782], [-48.1493607, -20.6241383], [-48.1493168, -20.6240991], [-48.1492723, -20.6240607], [-48.149227, -20.624023], [-48.1491811, -20.6239861], [-48.1491345, -20.6239499], [-48.1490872, -20.6239145], [-48.1490393, -20.6238798], [-48.1489907, -20.623846], [-48.1489415, -20.6238129], [-48.1488917, -20.6237807], [-48.1488413, -20.6237493], [-48.1487904, -20.6237187], [-48.1487388, -20.623689], [-48.1486503, -20.6236407], [-48.1484056, -20.6235723], [-48.147376, -20.6232894], [-48.1471713, -20.6232298], [-48.1470766, -20.6232253], [-48.1470162, -20.6232238], [-48.1469558, -20.6232233], [-48.1468954, -20.6232238], [-48.146835, -20.6232253], [-48.1467746, -20.6232278], [-48.1467143, -20.6232312], [-48.146654, -20.6232357], [-48.1465939, -20.6232411], [-48.1465339, -20.6232476], [-48.1464739, -20.623255], [-48.1464142, -20.6232634], [-48.1463546, -20.6232728], [-48.1462952, -20.6232831], [-48.146236, -20.6232945], [-48.146177, -20.6233068], [-48.1461182, -20.6233201], [-48.1460597, -20.6233343], [-48.1460015, -20.6233495], [-48.1459436, -20.6233656], [-48.1458859, -20.6233827], [-48.1458286, -20.6234008], [-48.1457717, -20.6234198], [-48.1457151, -20.6234397], [-48.1456588, -20.6234605], [-48.145603, -20.6234823], [-48.1455476, -20.623505], [-48.1454926, -20.6235286], [-48.1454381, -20.623553], [-48.145384, -20.6235784], [-48.1453304, -20.6236047], [-48.1452773, -20.6236318], [-48.1452247, -20.6236598], [-48.1451726, -20.6236887], [-48.1451211, -20.6237184], [-48.1450701, -20.623749], [-48.1450197, -20.6237804], [-48.1449699, -20.6238126], [-48.1449207, -20.6238456], [-48.1448722, -20.6238794], [-48.1448242, -20.6239141], [-48.1447769, -20.6239495], [-48.1447303, -20.6239856], [-48.1446844, -20.6240226], [-48.1446391, -20.6240603], [-48.1445945, -20.6240987], [-48.1445507, -20.6241378], [-48.1445076, -20.6241777], [-48.1444652, -20.6242183], [-48.1444236, -20.6242595], [-48.1443828, -20.6243015], [-48.1443428, -20.6243441], [-48.1443035, -20.6243873], [-48.1442651, -20.6244312], [-48.1442275, -20.6244757], [-48.1441907, -20.6245209], [-48.1441547, -20.6245666], [-48.1441196, -20.6246129], [-48.1440854, -20.6246598], [-48.1440521, -20.6247072], [-48.1440196, -20.6247552], [-48.143988, -20.6248037], [-48.1439573, -20.6248527], [-48.1439276, -20.6249022], [-48.1438987, -20.6249522], [-48.1438708, -20.6250026], [-48.1438439, -20.6250535], [-48.1438178, -20.6251049], [-48.1437928, -20.6251566], [-48.1437687, -20.6252088], [-48.1437455, -20.6252614], [-48.1437234, -20.6253143], [-48.1437022, -20.6253676], [-48.143682, -20.6254212], [-48.1436629, -20.6254751], [-48.1436447, -20.6255294], [-48.1436334, -20.6255782], [-48.1436291, -20.6256173], [-48.1436326, -20.6256924], [-48.1436348, -20.62576], [-48.1436352, -20.6258773], [-48.1436331, -20.6259085], [-48.1436289, -20.6259367], [-48.1436247, -20.6259541], [-48.1436187, -20.6259738], [-48.1436107, -20.6259956], [-48.1436015, -20.6260173], [-48.1435868, -20.6260482], [-48.1435648, -20.6260914], [-48.1435535, -20.6261119], [-48.143543, -20.6261288], [-48.1435333, -20.6261423], [-48.1435237, -20.6261537], [-48.1435097, -20.6261672], [-48.1435017, -20.6262549], [-48.143498, -20.6263117], [-48.1434954, -20.6263686], [-48.1434938, -20.6264254], [-48.1434933, -20.6264823], [-48.1434938, -20.6265392], [-48.1434954, -20.6265961], [-48.143498, -20.6266529], [-48.1435017, -20.6267097], [-48.1435064, -20.6267664], [-48.1435122, -20.626823], [-48.1435215, -20.6268974], [-48.1435744, -20.6269954], [-48.1436381, -20.6271185], [-48.1437842, -20.6274078], [-48.1438733, -20.6275815], [-48.1439517, -20.627731], [-48.1441481, -20.6280993], [-48.144201, -20.6282012], [-48.1442515, -20.6283015], [-48.1443167, -20.6284358], [-48.1443835, -20.6285786], [-48.1444555, -20.6287375]]]}}]};
+const LAYERS = [{"name": "TALHÕES", "color": "#FFFF00", "count": 1}];
+const ORTHOS = [];
+const map = L.map('map', {zoomControl: true, preferCanvas: true});
+
+const baseSatGoogle = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {maxZoom: 21, attribution: 'Satélite'});
+baseSatGoogle.addTo(map);
+
+const layerGroups = {};
+LAYERS.forEach(l => { layerGroups[l.name] = L.layerGroup().addTo(map); });
+
+let orthoLayer = null;
+if (Array.isArray(ORTHOS) && ORTHOS.length > 0) {
+  const validOrthos = ORTHOS
+    .filter(o => o && o.url && o.bounds)
+    .map(o => L.imageOverlay(o.url, o.bounds, {opacity: 1.0, interactive: false}));
+  if (validOrthos.length > 0) {
+    orthoLayer = L.layerGroup(validOrthos).addTo(map);
+  }
+}
+
+FC.features.forEach(ft => {
+  const p = ft.properties;
+  const grp = layerGroups[p.layer];
+  if (!grp) return;
+  const info = [];
+  info.push('<b>Layer:</b> ' + p.layer);
+  if (p.area_ha > 0) info.push('<b>Área:</b> ' + p.area_ha.toFixed(2) + ' ha');
+  if (p.length_m > 0) info.push('<b>Extensão:</b> ' + p.length_m.toFixed(1) + ' m');
+  const layer = L.geoJSON(ft, {
+    style: () => ({
+      color: p.color,
+      weight: ft.geometry.type === 'Polygon' ? 2.4 : 2.0,
+      fillColor: p.color,
+      fillOpacity: 0.16,
+      smoothFactor: 0,
+      lineJoin: 'round',
+      lineCap: 'round'
+    }),
+    pointToLayer: (f, latlng) => L.circleMarker(latlng, {radius: 4, color: p.color, fillColor: p.color, fillOpacity: 0.9})
+  });
+  layer.bindPopup(info.join('<br/>'));
+  layer.addTo(grp);
+});
+
+const PROJECT_BOUNDS = [[-20.6297420, -48.1504176], [-20.6232233, -48.1434933]];
+map.fitBounds(PROJECT_BOUNDS, {padding: [28, 28]});
+
+function focusProject() {
+  map.fitBounds(PROJECT_BOUNDS, {padding: [28, 28]});
+}
+
+const body = document.getElementById('layersBody');
+if (orthoLayer) {
+  const row = document.createElement('label');
+  row.className = 'layer-row';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox'; cb.checked = true;
+  cb.onchange = () => cb.checked ? map.addLayer(orthoLayer) : map.removeLayer(orthoLayer);
+  const sw = document.createElement('span');
+  sw.className = 'swatch'; sw.style.background = 'linear-gradient(135deg,#64748b,#cbd5e1)';
+  const txt = document.createElement('span');
+  txt.textContent = 'Ortomosaico';
+  row.append(cb, sw, txt);
+  body.appendChild(row);
+}
+
+LAYERS.forEach(l => {
+  const row = document.createElement('label');
+  row.className = 'layer-row';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox'; cb.checked = true;
+  cb.onchange = () => cb.checked ? map.addLayer(layerGroups[l.name]) : map.removeLayer(layerGroups[l.name]);
+  const sw = document.createElement('span');
+  sw.className = 'swatch'; sw.style.background = l.color;
+  const txt = document.createElement('span');
+  txt.textContent = l.name + ' (' + l.count + ')';
+  row.append(cb, sw, txt);
+  body.appendChild(row);
+});
+
+function togglePanel() {
+  const el = document.getElementById('layersBody');
+  const hidden = el.style.display === 'none';
+  el.style.display = hidden ? 'block' : 'none';
+  document.getElementById('chev').textContent = hidden ? '▾' : '▸';
+}
+
+let watchId = null, gpsMarker = null, gpsAcc = null;
+function toggleGPS() {
+  const btn = document.getElementById('gpsBtn');
+  if (!navigator.geolocation) { alert('Localização não suportada neste navegador.'); return; }
+  if (watchId !== null) {
+    navigator.geolocation.clearWatch(watchId);
+    watchId = null; btn.className = 'map-btn gps-btn'; btn.textContent = '◎ Posição atual';
+    return;
+  }
+  btn.className = 'map-btn gps-btn active'; btn.textContent = '◎ Posição ativa';
+  watchId = navigator.geolocation.watchPosition(pos => {
+    const ll = [pos.coords.latitude, pos.coords.longitude];
+    if (!gpsMarker) {
+      gpsMarker = L.circleMarker(ll, {radius: 7, color: '#ffffff', weight: 2, fillColor: '#2563eb', fillOpacity: 1}).addTo(map);
+      gpsAcc = L.circle(ll, {radius: pos.coords.accuracy, color: '#3b82f6', weight: 1, fillOpacity: 0.15}).addTo(map);
+      map.setView(ll, Math.max(map.getZoom(), 16));
+    } else {
+      gpsMarker.setLatLng(ll); gpsAcc.setLatLng(ll); gpsAcc.setRadius(pos.coords.accuracy);
+    }
+  }, err => alert('Erro ao obter localização: ' + err.message), {enableHighAccuracy: true, maximumAge: 3000});
+}
+</script>
+</body>
+</html>
