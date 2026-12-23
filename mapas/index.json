@@ -1,7 +1,7 @@
 {
   "max_bytes": 786432000,
   "target_bytes": 681574400,
-  "total_bytes": 27777816,
+  "total_bytes": 28869000,
   "entries": [
     {
       "slug": "projeto_sistematiza-o-faz-faulim",
@@ -126,6 +126,17 @@
       "ortho_paths": [],
       "size_bytes": 16531,
       "updated_at": 1797460181.868
+    },
+    {
+      "slug": "projeto-sistematizacao-fazendo-boa-sorte-f9d3b903",
+      "title": "PROJETO SISTEMATIZAÇÃO FAZENDO BOA SORTE",
+      "html_path": "mapas/projeto-sistematizacao-fazendo-boa-sorte-f9d3b903.html",
+      "ortho_path": "mapas/projeto-sistematizacao-fazendo-boa-sorte-f9d3b903_orto.webp",
+      "ortho_paths": [
+        "mapas/projeto-sistematizacao-fazendo-boa-sorte-f9d3b903_orto.webp"
+      ],
+      "size_bytes": 1091184,
+      "updated_at": 1798056523.387
     }
   ]
 }
